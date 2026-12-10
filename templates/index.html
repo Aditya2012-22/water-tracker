@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Intake Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0077b6;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #0077b6;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #0077b6;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #005f8a;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #e0f7fa;
+            border-left: 5px solid #0077b6;
+            border-radius: 5px;
+        }
+
+        .result-box h3 {
+            margin-top: 0;
+            color: #023e8a;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #cde8f6;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            height: 22px;
+            background-color: #0096c7;
+            text-align: center;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 22px;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>💧 Water Intake Tracker</h1>
+
+        <form method="POST" action="/">
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name" placeholder="e.g., Alex"
+                value="{{ result.name if result else '' }}" required>
+
+            <label for="goal">Daily Water Goal (glasses):</label>
+            <input type="number" id="goal" name="goal" min="1" value="{{ result.goal if result else 8 }}" required>
+
+            <label for="consumed">Glasses Consumed Today:</label>
+            <input type="number" id="consumed" name="consumed" min="0" value="{{ result.consumed if result else '' }}"
+                required>
+
+            <button type="submit">Calculate Progress</button>
+        </form>
+
+        {% if result %}
+        <div class="result-box">
+            <h3>Hello, {{ result.name }}!</h3>
+            <p>
+                You have consumed <strong>{{ result.consumed }}</strong> out of
+                <strong>{{ result.goal }}</strong> glasses.
+            </p>
+
+            <div class="progress-container">
+                <div class="progress-bar" style="width: {{ result.bar_width }}%;">
+                    {{ result.percentage }}%
+                </div>
+            </div>
+
+            <p><strong>Remaining:</strong> {{ result.remaining }} glass(es)</p>
+            <p><em>{{ result.status }}</em></p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>
